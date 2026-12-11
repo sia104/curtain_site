@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Curtain Studio — Design your own</title>
+<style>
+:root{color-scheme:light;--paper:#f5f1e9;--ink:#292b26;--muted:#62665d;--line:#d9d3c7;--accent:#4f604a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header,main,footer{max-width:1120px;margin:auto;padding:24px clamp(20px,5vw,56px)}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:12px}.brand{font:24px Georgia,serif;letter-spacing:-.04em}.eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);font-weight:600}h1{font:clamp(36px,5.5vw,64px)/1.05 Georgia,serif;margin:12px 0;letter-spacing:-.045em}h2{font:25px Georgia,serif;margin:0 0 5px}p{margin:0 0 18px;color:var(--muted)}.intro{max-width:650px;margin:24px 0 34px}.studio{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,4vw,48px);align-items:start}.scene{margin:0;position:sticky;top:20px}.scene svg{display:block;width:100%;height:auto;border:1px solid var(--line)}figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:12px;color:var(--muted)}.controls{background:#fffcf6;border:1px solid var(--line);padding:clamp(18px,3vw,30px)}fieldset{border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:18px 0 0;min-width:0}legend{padding:0 10px 0 0;font-size:13px;font-weight:650;letter-spacing:.03em}.options{display:flex;gap:8px;flex-wrap:wrap}.option{position:relative;cursor:pointer;display:inline-flex}.option input{position:absolute;opacity:0;width:1px;height:1px}.option span{display:block;border:1px solid var(--line);padding:9px 13px;min-height:44px;font-size:13px;display:flex;align-items:center}.option input:checked+span{background:var(--accent);color:white;border-color:var(--accent)}.option input:focus-visible+span,.swatch input:focus-visible+span,button:focus-visible,input[type=range]:focus-visible{outline:3px solid #78603c;outline-offset:3px}.swatch{position:relative;cursor:pointer}.swatch input{position:absolute;opacity:0;width:1px;height:1px}.swatch span{display:block;width:40px;height:40px;border:3px solid #fffcf6;outline:1px solid var(--line);border-radius:50%;background:var(--swatch)}.swatch input:checked+span{outline:2px solid var(--ink)}.swatches{display:flex;gap:9px;flex-wrap:wrap;padding:3px}.range-row{display:flex;justify-content:space-between;font-size:14px}input[type=range]{width:100%;accent-color:var(--accent);min-height:30px}output{font-variant-numeric:tabular-nums}.note{font-size:12px;color:var(--muted);margin:10px 0 0}.warning{font-size:13px;color:#805026;margin-top:9px}button{font:inherit;background:transparent;border:1px solid var(--line);padding:9px 15px;cursor:pointer;color:var(--ink);margin-top:18px}footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:40px}@media(max-width:740px){.studio{grid-template-columns:1fr}.scene{position:static}header{padding-top:16px;padding-bottom:16px}.brand{font-size:20px}header .eyebrow{font-size:9px}figcaption{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="brand">The Curtain Studio.</div><div class="eyebrow">Made to measure · Concept</div></header>
+<main>
+<section class="intro"><div class="eyebrow">The design studio / 01</div><h1>Make it yours.</h1><p>Explore fabric, colour and the way your curtains fall. A little inspiration for a room that feels entirely your own.</p></section>
+<section class="studio" aria-label="Interactive curtain configurator">
+<figure class="scene">
+<svg id="scene" viewBox="0 0 340 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scene-title scene-description">
+<title id="scene-title">Curtain concept preview</title><desc id="scene-description">Illustrated window with curtains.</desc>
+<defs><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee9df"/><stop offset="1" stop-color="#d9d0c1"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bdd3df"/><stop offset=".7" stop-color="#edf0e5"/><stop offset="1" stop-color="#acb6a0"/></linearGradient><linearGradient id="fold"><stop stop-color="#000" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
+<rect width="340" height="258" fill="url(#wall)"/><rect y="226" width="340" height="32" fill="#b5a38d"/><g id="floor-lines" stroke="#99866f" stroke-width=".7"/>
+<rect x="78" y="34" width="184" height="188" fill="#f7f5ed" stroke="#b8ad9d" stroke-width="2"/><rect x="85" y="41" width="170" height="174" fill="url(#glass)"/><path d="M85 168 Q120 135 160 168 T255 150 V215 H85Z" fill="#839b80" opacity=".55"/><path d="M170 41 V215 M85 130 H255" stroke="#f8f7f1" stroke-width="5"/>
+<g id="hardware"/><g id="curtains"/><ellipse cx="170" cy="245" rx="92" ry="7" fill="#786754" opacity=".12"/>
+</svg>
+<figcaption><span id="summary" aria-live="polite"></span><span>Illustrative preview · Not a room rendering</span></figcaption>
+</figure>
+<div class="controls"><h2>Your bespoke curtains</h2><p class="note">Select an option to update your preview.</p>
+<form id="config">
+<fieldset><legend>Fabric</legend><div class="options" id="fabric-options"></div></fieldset>
+<fieldset><legend>Colour — <span id="colour-name">Oatmeal</span></legend><div class="swatches" id="colour-options"></div></fieldset>
+<fieldset><legend>Heading style</legend><div class="options" id="heading-options"></div></fieldset>
+<fieldset><legend>Mounting system</legend><div class="options" id="mount-options"></div><div id="compatibility" class="warning" role="status" hidden></div></fieldset>
+<fieldset><legend>Movement</legend><div class="range-row"><label for="opening">Curtain opening</label><output id="opening-value" for="opening">45%</output></div><input type="range" id="opening" name="opening" min="0" max="100" value="45" step="1"><div class="range-row note"><span>Closed</span><span>Open</span></div></fieldset>
+<button type="reset">Reset design</button>
+</form></div></section>
+</main><footer>Concept prototype · No photos, personal details or orders are collected. Fabric and hardware illustrations are simplified.</footer>
+<script>
+'use strict';
+const colours=[['Oatmeal','#c6b69e'],['Ivory','#e9e4d8'],['Sage','#87937d'],['Terracotta','#ae765c'],['Charcoal','#454748'],['Midnight','#35465c']];
+const $=id=>document.getElementById(id); const form=$('config');
+function choices(id,name,values,initial){for(const value of values){const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name=name;input.value=value;input.defaultChecked=value===initial;const span=document.createElement('span');span.textContent=value;label.append(input,span);$(id).append(label);}}
+choices('fabric-options','fabric',['Linen','Velvet','Voile'],'Linen');choices('heading-options','heading',['Wave','Pinch pleat','Eyelet'],'Wave');choices('mount-options','mount',['Ceiling track','Curtain pole'],'Ceiling track');
+colours.forEach(([name,hex],i)=>{const label=document.createElement('label');label.className='swatch';label.title=name;label.style.setProperty('--swatch',hex);const input=document.createElement('input');input.type='radio';input.name='colour';input.value=String(i);input.defaultChecked=i===0;input.setAttribute('aria-label',name);label.append(input,document.createElement('span'));$('colour-options').append(label);});
+const ns='http://www.w3.org/2000/svg';
+function svg(tag,attrs,parent){const el=document.createElementNS(ns,tag);for(const [key,val] of Object.entries(attrs))el.setAttribute(key,val);parent.append(el);return el;}
+for(let i=0;i<8;i++)svg('path',{d:`M${i*48-25} 258 L${i*42+5} 226`},$('floor-lines'));
+function state(){const d=new FormData(form);return {fabric:d.get('fabric'),colour:Number(d.get('colour')),heading:d.get('heading'),mount:d.get('mount'),opened:Number(d.get('opening'))};}
+function render(){const s=state(),[name,hex]=colours[s.colour];$('colour-name').textContent=name;$('opening-value').textContent=s.opened+'%';$('summary').textContent=`${s.fabric} · ${name} · ${s.heading} · ${s.mount}`;$('scene-description').textContent=`${name} ${s.fabric} curtains with ${s.heading} headings on a ${s.mount.toLowerCase()}, ${s.opened}% open.`;
+const h=$('hardware'),c=$('curtains');h.replaceChildren();c.replaceChildren();
+if(s.mount==='Curtain pole'){svg('rect',{x:45,y:18,width:250,height:5,rx:2,fill:'#594d40'},h);for(const x of [43,297])svg('circle',{cx:x,cy:20,r:4,fill:'#594d40'},h);}else svg('rect',{x:46,y:12,width:248,height:6,rx:1,fill:'#b4ad9f'},h);
+const width=122-s.opened*.97,n=s.heading==='Pinch pleat'?7:s.heading==='Eyelet'?5:9,step=width/n;
+for(let side=0;side<2;side++){const g=svg('g',{transform:side?'translate(340 0) scale(-1 1)':'translate(0 0)',opacity:s.fabric==='Voile'?.58:1},c);svg('rect',{x:48,y:23,width,height:204,fill:hex},g);for(let i=0;i<n;i++){const x=48+i*step;svg('path',{d:`M${x} 23 q-2 100 0 204 h${step} q2 -100 0 -204Z`,fill:'url(#fold)',opacity:s.fabric==='Velvet'?1:.83},g);if(s.mount==='Curtain pole')svg('ellipse',{cx:x+step/2,cy:22,rx:Math.min(3,step/3),ry:5,stroke:'#786c5d',fill:'none','stroke-width':1.5},g);}}
+const warning=$('compatibility'),invalid=s.heading==='Eyelet'&&s.mount!=='Curtain pole';warning.hidden=!invalid;warning.textContent=invalid?'Eyelet curtains require a compatible curtain pole. Choose Curtain pole to resolve this combination.':'';
+}
+form.addEventListener('input',render);form.addEventListener('reset',()=>queueMicrotask(render));form.addEventListener('submit',e=>e.preventDefault());render();
+</script>
+</body>
+</html>
