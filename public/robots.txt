@@ -1,0 +1,5 @@
+# All crawlers that respect robots.txt may index the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://thecurtainstudio.co.uk/sitemap.xml

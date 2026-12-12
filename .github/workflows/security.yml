@@ -1,0 +1,68 @@
+name: Security checks
+
+# Build, test and verify security headers on every pull request and push to main, using the real Cloudflare
+# static-assets runtime locally (wrangler dev). A weekly passive check of production runs on a schedule.
+# Uses only free GitHub-hosted runner minutes; no secrets are needed.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, test and verify headers
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Audit production dependencies (fail on critical)
+        run: npm audit --omit=dev --audit-level=critical
+      - name: Audit all dependencies (informational)
+        run: npm audit || echo "::warning::npm audit reports advisories; see docs/security.md for the accepted ones"
+      - name: Serve the build with Cloudflare's static-assets runtime
+        run: |
+          npx wrangler dev -c deploy/cloudflare/site/wrangler.jsonc --ip 127.0.0.1 --port 8787 > wrangler-dev.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS -o /dev/null http://127.0.0.1:8787/ && exit 0; sleep 1; done
+          cat wrangler-dev.log; exit 1
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+      - name: Verify security headers, security.txt, robots.txt and sitemap
+        run: node scripts/security-check.mjs --local http://127.0.0.1:8787
+
+  production:
+    name: Passive production check
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # FAIL = something the repository controls is wrong in production. OWNER items are reported, not failed.
+      - run: node scripts/security-check.mjs https://thecurtainstudio.co.uk

@@ -11,6 +11,7 @@ This is a frontend only. There is no backend, AI generation, payment, account sy
 - [Design brief](docs/design-brief.md): product concept, visual direction, customer journey, catalogue and scope.
 - [Visual references](docs/visual-references.md): image search descriptions from the original concept, with asset guidance.
 - [Deployment](docs/deployment.md): how production is hosted, how to deploy and roll back, and outstanding manual settings.
+- [Security](docs/security.md): response headers, security.txt, Cloudflare settings, verification and rollback. Report vulnerabilities via [SECURITY.md](SECURITY.md).
 - [Lessons learnt](docs/lessons-learnt.md): what we learnt building v0 and deploying it to Cloudflare.
 - [Interactive curtain concept](preview/index.html): the original dependency-free SVG demo the studio preview builds on.
 - [Agent prompts](agents/README.md): the instructions given to AI coding agents, kept for traceability.
@@ -28,6 +29,9 @@ npm run typecheck  # TypeScript
 npm run build      # production build into dist/
 npm run serve      # serve dist/ on 0.0.0.0:4173
 npm run deploy     # build and deploy to Cloudflare (needs Wrangler, see docs/deployment.md)
+npm run serve:cloudflare      # serve dist/ with Cloudflare's runtime and security headers on 127.0.0.1:8787
+npm run security:check:local  # verify headers, security.txt, robots.txt and sitemap against that server
+npm run security:check        # passive security check of production
 ```
 
 Routes are client-side (`/collections`, `/studio`, `/fabrics`, `/measuring`, `/how-it-works`, `/submit`, `/about`). A static host must fall back to `index.html` for unknown paths. `vite preview` does this already, and the Cloudflare config sets `not_found_handling: "single-page-application"`.
@@ -41,9 +45,13 @@ Edit [`src/brand.ts`](src/brand.ts): name, tagline, local storage prefix and the
 ```
 agents/                    prompts given to AI coding agents (historical, see agents/README.md)
 deploy/cloudflare/         Wrangler configs: site (static assets) and www → apex redirect Worker
-docs/                      design brief, visual references, deployment guide, lessons learnt
+docs/                      design brief, visual references, deployment, security, lessons learnt
+public/_headers            security response headers (CSP etc.) applied by Cloudflare
+public/.well-known/        security.txt (RFC 9116)
+scripts/                   security verification, browser check, Cloudflare settings (dry-run by default)
+.github/                   CI workflow (build, tests, header checks) and Dependabot
 preview/                   original interactive SVG concept (reference)
-public/                    favicon and self-hosted fonts
+public/                    favicon, self-hosted fonts, robots.txt, sitemap.xml
 src/
   brand.ts                 brand name and placeholder contact details
   catalogue/               typed sample catalogue: headings, fabrics, colours, mounts, linings, options, collections
