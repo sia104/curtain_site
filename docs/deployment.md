@@ -19,11 +19,13 @@ and counts towards the free plan's 100,000 requests per day.
 
 ## Deploying a new version
 
-Requires Node 20+ and Wrangler 4 on the `PATH`, logged in with `wrangler login` to the account that owns the zone.
+Requires Node 20+. Wrangler is a pinned dev dependency; log in once with `npx wrangler login` to the account that
+owns the zone.
 
 ```sh
 npm ci
 npm test && npm run lint && npm run typecheck
+npm run build && npm run serve:cloudflare   # optional, in a second terminal: npm run security:check:local
 npm run deploy                 # builds dist/ and uploads it to the curtain-site Worker
 npm run deploy:www-redirect    # only needed if the redirect Worker changes
 ```
@@ -38,19 +40,20 @@ Cloudflare dashboard.
 curl -sI https://thecurtainstudio.co.uk/                         # 200
 curl -sI https://thecurtainstudio.co.uk/studio?step=review       # 200 (SPA fallback)
 curl -sI https://www.thecurtainstudio.co.uk/about                # 301 -> https://thecurtainstudio.co.uk/about
+npm run security:check                                           # headers, security.txt, HTTPS, TLS, DNSSEC
 dig +short thecurtainstudio.co.uk @1.1.1.1                       # Cloudflare addresses
 ```
 
 Fetch `/`, not `/index.html`, when comparing bytes: Cloudflare answers `/index.html` with a 308 redirect to `/`.
 
-## Outstanding manual settings
+## Security headers and settings
 
-The Wrangler OAuth login cannot change zone settings or DNS records (see
-[lessons learnt](lessons-learnt.md)). These are done in the Cloudflare dashboard:
+Response headers (CSP, HSTS and others) are set in [`public/_headers`](../public/_headers), which is copied into
+`dist/` and applied by Cloudflare. After every deploy run `npm run security:check`.
 
-- [ ] **SSL/TLS → Edge Certificates → Always Use HTTPS**: on. Until then, `http://thecurtainstudio.co.uk`
-      serves the site without redirecting to HTTPS. (The www Worker already redirects to HTTPS.)
-- [ ] Optional: **HSTS**, once HTTPS-only is confirmed to work everywhere.
+The Wrangler OAuth login cannot change zone settings or DNS records (see [lessons learnt](lessons-learnt.md)).
+Outstanding dashboard settings (Always Use HTTPS, minimum TLS 1.2, Bot Fight Mode, AI Labyrinth, DNSSEC) and how
+to automate them are in [security.md §7–8](security.md#7-cloudflare-settings).
 
 ## Local test server (Flagstone)
 

@@ -1,0 +1,7 @@
+# Security contact for thecurtainstudio.co.uk (RFC 9116).
+# Report vulnerabilities privately through GitHub. Please do not open public issues for security problems.
+Contact: https://github.com/sia104/curtain_site/security/advisories/new
+Expires: 2027-06-12T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://thecurtainstudio.co.uk/.well-known/security.txt
+Policy: https://github.com/sia104/curtain_site/security/policy

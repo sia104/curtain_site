@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+Security hardening ([#1](https://github.com/sia104/curtain_site/issues/1)); see [docs/security.md](docs/security.md).
+
+- Security response headers via `public/_headers`: tailored, enforced CSP, HSTS (staged at one day), nosniff,
+  frame protection, Referrer-Policy, Permissions-Policy, COOP and CORP. HSTS and nosniff on the www redirect too.
+- `/.well-known/security.txt` (RFC 9116), `SECURITY.md`, and real `robots.txt` and `sitemap.xml` files (previously
+  answered with the app's HTML).
+- Dependency patch bumps for security advisories: react-router-dom 6.30.6, vite 5.4.21, vitest 2.1.9, eslint 9.39.5,
+  typescript-eslint 8.75.0. Wrangler pinned as a dev dependency.
+- Verification: `scripts/security-check.mjs`, `scripts/browser-check.mjs`, a CI workflow (build, tests, audit,
+  header checks under `wrangler dev`, weekly passive production check) and Dependabot.
+- `scripts/cloudflare-settings.mjs`: dry-run-by-default comparison and apply/rollback of zone security settings.
+
 ## v0.0.0 (12 December 2026)
 
 First version, deployed to https://thecurtainstudio.co.uk.

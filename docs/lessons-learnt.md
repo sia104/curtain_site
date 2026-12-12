@@ -66,7 +66,23 @@ Redirect Rules (`www` → apex) and *Always Use HTTPS* need zone ruleset/setting
 the `www` custom domain does the redirect instead, keeping the path and query. *Always Use HTTPS* for the apex
 is still a manual dashboard toggle: see [deployment.md](deployment.md#outstanding-manual-settings).
 
-### 7. Prove the deployed site matches the tested one
+### 7. Security headers: test them where they really run
+
+- `vite preview` ignores `public/_headers`, so it can't show whether the headers work. `wrangler dev` with the
+  production config serves `dist/` through the same static-assets engine as production, `_headers` included. Use
+  `npm run serve:cloudflare`.
+- Test from a **non-localhost** address too. Browsers treat `localhost`/`127.0.0.1` as secure, so they skip
+  `upgrade-insecure-requests` there. From the tailnet address that directive made Chrome request
+  `https://<ip>:<port>/assets/…` and the page went blank. The directive added nothing (all URLs are relative), so it
+  was removed.
+- On plain-http, non-localhost origins Chrome logs that COOP was ignored. That's expected and can't happen over HTTPS.
+- Prove a checker can fail: run it once against a server without the headers (a negative control).
+- Wrangler's OAuth access token expires after about an hour. Scripts reusing it should run `wrangler whoami` first
+  to refresh it. Better still, use a dedicated scoped token.
+- Check for port clashes on shared hosts before starting another service: Flagstone also runs other projects'
+  preview servers (4174 is taken).
+
+### 8. Prove the deployed site matches the tested one
 
 This kind of check catches "it worked locally" problems cheaply. The deployment was accepted because:
 
