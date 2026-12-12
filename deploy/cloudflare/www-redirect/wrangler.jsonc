@@ -1,0 +1,8 @@
+{
+  "name": "curtain-site-www-redirect",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "www.thecurtainstudio.co.uk", "custom_domain": true }]
+}
